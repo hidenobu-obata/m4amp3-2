@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: bon-crescent-audio-converter
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: MAX_FILE_SIZE_MB
+        value: "10"
+      - key: FILE_RETENTION_SECONDS
+        value: "86400"
